@@ -1,0 +1,35 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UgaApple
+  FILE_GUID                      = 8B4C2E10-9F3A-4D71-B812-55A100267DF0
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UgaDriverEntryPoint
+  VALID_ARCHITECTURES            = IA32 X64
+
+[Sources]
+  UgaApple.h
+  UgaApple.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DevicePathLib
+
+[Protocols]
+  gEfiUgaDrawProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiDriverBindingProtocolGuid
+  gEfiPciIoProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiComponentNameProtocolGuid
+  gEfiSimplePointerProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiSimpleTextOutProtocolGuid
+
+[BuildOptions]
+  XCODE:*_*_*_CC_FLAGS = -D__APPLE__
+  GCC:*_*_*_CC_FLAGS   = -D__APPLE__
