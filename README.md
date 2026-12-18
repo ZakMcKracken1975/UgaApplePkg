@@ -1,4 +1,4 @@
-# UgaApple — Universal GOP-to-UGA Bridge for Apple EFI 1.10 Macs
+# UgaApple — Universal UGA on GOP Bridge for Apple EFI 1.10 Macs
 
 **UgaApple** is a lightweight, standalone **EFI 1.10-compliant** UEFI driver designed to be embedded into standard PC GPU Option ROMs (such as AMD Polaris / RX 580) to provide native pre-boot graphics support on legacy Intel Macs running **Apple EFI 1.10** firmware (e.g., **Mac Pro 3,1**).
 
@@ -58,7 +58,7 @@ To embed `UgaApple.efi` into a GPU VBIOS alongside the existing Legacy BIOS and 
    ```bash
    EfiRom -f 0x1002 -i 0x67DF -ec UgaApple.efi -o UgaApple.rom
    ```
-2. Append `UgaApple.rom` to your GPU's original VBIOS (ensuring the `Last Image` indicator bit in the preceding PCI Data Structure is cleared and the total size fits your GPU's SPI flash chip, e.g. 256 KB / 512 KB).
+2. Append `UgaApple.rom` to your GPU's original GOP (ensuring the `Last Image` indicator bit in the preceding PCI Data Structure is cleared and the total size fits your GPU's SPI flash chip, e.g. 256 KB / 512 KB).
 3. Flash the resulting combined ROM onto the GPU using `amdvbflash` or an external SPI programmer (such as CH341A).
 
 > **Disclaimer:** Modifying and flashing GPU firmware carries a risk of bricking your graphics card. Always keep a verified backup of your original VBIOS and ensure you have a recovery method (dual-BIOS switch, secondary GPU, or SPI flash programmer) before flashing.
