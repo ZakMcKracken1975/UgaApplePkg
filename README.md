@@ -1,4 +1,4 @@
-# UgaApple — Universal UGA on GOP Bridge for Apple EFI 1.10 Macs
+# UgaApple — Universal UGA Enabler on GOP Bridge for Apple EFI 1.10 Macs
 
 **UgaApple** is a lightweight, standalone **EFI 1.10-compliant** UEFI driver designed to be embedded into standard PC GPU Option ROMs (such as AMD Polaris / RX 580) to provide native pre-boot graphics support on legacy Intel Macs running **Apple EFI 1.10** firmware (e.g., **Mac Pro 3,1**).
 
