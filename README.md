@@ -64,8 +64,8 @@ What actually causes bricks when extending a VBIOS is **truncating the ROM to 12
 
 | Offset Range | Size | Contents | Safe to Modify? |
 | :--- | :--- | :--- | :--- |
-| `0x00000` – `0x0EC00 | 59 KB | Legacy x86 VBIOS (`Code Type 0x00`) + core AtomBIOS tables | Keep intact |
-| `0xEC00` – `0x1D200` | 58 KB | Original AMD GOP (`Code Type 0x03`) + padding | Clear `Last Image` bit (`0x80` → `0x00`) & fix checksum |
+| `0x00000` – `0x0EBFF | 59 KB | Legacy x86 VBIOS (`Code Type 0x00`) + core AtomBIOS tables | Keep intact |
+| `0xEC00` – `0x1D1FF` | 58 KB | Original AMD GOP (`Code Type 0x03`) + padding | Clear `Last Image` bit (`0x80` → `0x00`) & fix checksum |
 | `0x1D200` – `0x37FFF` | 107 KB | Empty space (`0xFF` padding) | **Yes — safe area for appending `UgaApple.rom`** |
 | `0x38000` – `0x3FFFF` | 32 KB | Extended AtomBIOS / DCB data, SMU/PSP signatures, vendor calibration | **DO NOT OVERWRITE** (preserves card stability & boot) |
 
