@@ -81,7 +81,7 @@ To embed `UgaApple.efi` into a GPU VBIOS alongside the existing Legacy BIOS and 
 
 1. Convert `UgaApple.efi` into a PCI Option ROM image using EDK2's `EfiRom` tool (replace `<VID>` and `<DID>` with your GPU's PCI Vendor and Device IDs, e.g. `-f 0x1002 -i 0x67DF` for AMD RX 580):
    ```bash
-   EfiRom -f 0x1002 -i 0x67DF -l 30000 -ec UgaApple.efi -o UgaApple.rom
+   EfiRom -f 0x1002 -i 0x67DF -l 0x30000 -ec UgaApple.efi -o UgaApple.rom
    ```
 2. Append `UgaApple.rom` to your GPU's original GOP (ensuring the `Last Image` indicator bit in the preceding PCI Data Structure is cleared and the total size fits your GPU's SPI flash chip, e.g. 256 KB / 512 KB).
 3. Flash the resulting combined ROM onto the GPU using `amdvbflash` or an external SPI programmer (such as CH341A).
