@@ -50,6 +50,31 @@ UgaApplePkg/
 
 ---
 
+## Technical Notes & SPI Flash Layout (Important)
+
+### Why Flash the GPU Instead of the Mac Pro 3,1 BootROM?
+Unlike the Mac Pro 4,1/5,1—which uses a standard **SOIC-8 SPI flash** chip easily recoverable with a cheap CH341A clip—the **Mac Pro 1,1 / 2,1 / 3,1** stores its BootROM on an **Intel/SST Firmware Hub (FWH) in a soldered TSOP-40 package** connected directly to the Southbridge. Bricking the Mac Pro 3,1 motherboard requires hot-air desoldering and a professional FWH programmer.
+
+Embedding **UgaApple** directly into the GPU's Option ROM keeps your Mac Pro logic board 100% untouched. Even if something goes wrong while flashing the GPU, recovery is straightforward via the card's Dual-BIOS switch, a secondary GPU, or an inexpensive SOIC-8 SPI programmer (such as CH341A).
+
+### Dispelling the `0x20000` (128 KB) Option ROM Myth
+A common misconception in the community is that GPU Option ROMs cannot extend past offset `0x20000` (128 KB). In reality, the EFI PCI Bus Driver follows the `Image Length` chain across PCI Data Structures (`PCIR`) well beyond `0x20000` until it hits the `Last Image` flag (`0x80`).
+
+What actually causes bricks when extending a VBIOS is **truncating the ROM to 128 KB** or **overwriting board-specific data/signatures stored at the very end of the SPI flash chip**. On a typical 256 KB (`0x40000`) AMD Polaris (RX 400/500) SPI flash, the layout looks like this:
+
+| Offset Range | Size | Contents | Safe to Modify? |
+| :--- | :--- | :--- | :--- |
+| `0x00000` – `0x0EC00 | 59 KB | Legacy x86 VBIOS (`Code Type 0x00`) + core AtomBIOS tables | Keep intact |
+| `0xEC00` – `0x1D200` | 58 KB | Original AMD GOP (`Code Type 0x03`) + padding | Clear `Last Image` bit (`0x80` → `0x00`) & fix checksum |
+| `0x1D200` – `0x37FFF` | 107 KB | Empty space (`0xFF` padding) | **Yes — safe area for appending `UgaApple.rom`** |
+| `0x38000` – `0x3FFFF` | 32 KB | Extended AtomBIOS / DCB data, SMU/PSP signatures, vendor calibration | **DO NOT OVERWRITE** (preserves card stability & boot) |
+
+**Best Practices for Safe Injection:**
+1. **Always dump the full SPI chip** (e.g., 256 KB or 512 KB, not just the first 128 KB) before making any modifications.
+2. **Append `UgaApple.rom` right after the original GOP** (within the `0xFF` padding region) while preserving the exact total file size and the trailing data block (`0x38000`–`0x3FFFF`).
+3. **Never resize or truncate** the final `.rom` image below the original SPI flash size before flashing.
+
+
 ## Packaging into a GPU Option ROM
 
 To embed `UgaApple.efi` into a GPU VBIOS alongside the existing Legacy BIOS and GOP images:
