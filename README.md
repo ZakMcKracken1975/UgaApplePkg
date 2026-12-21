@@ -29,7 +29,7 @@ UgaApplePkg/
 ## Building from Source
 
 ### Prerequisites
-* **EDK2** (`edk2-stable201903` or compatible)
+* **EDK2** (`edk2-stable201903` or EFI 1.10 compatible)
 * **Xcode / Clang** (macOS) or **GCC** (Linux)
 
 ### Build Steps
